@@ -4,7 +4,7 @@ The walkthrough follows the first must-keep workflow, `order_to_ship` (order ent
 
 ## Before you record
 
-- The S6 demo gate records it from the merged main in a plain terminal: from `northwind/app/`, with the env file sourced and `MP_DB_SUFFIX=s6_gate`, `E2E_VIDEO_DIR=/home/cloudcli/engagements/northwind-demo/private/synthetic/media/walkthrough uv run pytest -q --create-db -m walkthrough tests/e2e`. The video lands as `walkthrough.webm` in that folder (1280x800). It stays in the private directory's design zone and is never committed.
+- The S6 demo gate records it from the merged main in a plain terminal: from `northwind/app/`, with the env file sourced and `MP_DB_SUFFIX=s6_gate`, `E2E_VIDEO_DIR=$HOME/engagements/northwind-demo/private/synthetic/media/walkthrough uv run pytest -q --create-db -m walkthrough tests/e2e`. The video lands as `walkthrough.webm` in that folder (1280x800). It stays in the private directory's design zone and is never committed.
 - Record the voice separately and keep to the scenes below; the test signs in with a random password that never appears on screen.
 - Upload the video unlisted; the operator puts its link into the root README at the S6 gate.
 

@@ -36,8 +36,8 @@ Before the day, the DBA creates the empty target database and the operator store
 Run both commands in a plain terminal on the operator host, outside any Claude session. The first creates the schema in the empty database and loads the fresh copy; it reads the URL from the secret reference and never prints it. The second checks tables, columns, types, keys, foreign keys, row counts, a digest per table, foreign-key orphans and identities, and writes the report.
 
 ```
-mp-data stage1 /home/cloudcli/sourcecode/modernization-pipeline/engagements/northwind-demo/engagement.json --target-db secret:stage1_target_url_ref --dataset fresh-copy
-mp-data stage1 /home/cloudcli/sourcecode/modernization-pipeline/engagements/northwind-demo/engagement.json --target-db secret:stage1_target_url_ref --dataset fresh-copy --verify --require-rows --report /home/cloudcli/sourcecode/modernization-pipeline/engagements/northwind-demo/stage1-cutover-report.md
+mp-data stage1 $HOME/sourcecode/modernization-pipeline/engagements/northwind-demo/engagement.json --target-db secret:stage1_target_url_ref --dataset fresh-copy
+mp-data stage1 $HOME/sourcecode/modernization-pipeline/engagements/northwind-demo/engagement.json --target-db secret:stage1_target_url_ref --dataset fresh-copy --verify --require-rows --report $HOME/sourcecode/modernization-pipeline/engagements/northwind-demo/stage1-cutover-report.md
 ```
 
 Both must print `"status":"ok"`. The load refuses a database that is not empty ("target not empty; ask the DBA to drop and recreate it").
