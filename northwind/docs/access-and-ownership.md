@@ -8,8 +8,8 @@ The rule for every engagement: the client owns the code repository, the host, th
 
 | Account or resource | Owner | Administered by | State at acceptance (demo) |
 |---|---|---|---|
-| GitHub repository `thomas-sodon/access-excel-to-django` (code, CI, pull requests) | us (demo); the client for a client engagement | us | private until the S6 gate, then public |
-| GitHub Actions (CI on synthetic data, no secrets) | follows the repository | us | runs from the private period deleted before the repository is made public |
+| GitHub repository `thomas-sodon/access-excel-to-django` (code, CI, pull requests) | us (demo); the client for a client engagement | us | private at acceptance (2026-10-17); made public later, by 2026-12-16 (see [legal-check.md](legal-check.md), Decision) |
+| GitHub Actions (CI on synthetic data, no secrets) | follows the repository | us | runs from the private period kept, not deleted: a 2026-12-23 scan found no credentials, private paths or data values in them (see [legal-check.md](legal-check.md), Decision) |
 | Hosting (provider `none`: a Linux host) | the client | the client or their MSP, or us under a care plan | none set up |
 | Production database | the client | the client's DBA | none |
 | Database backups and their storage | the client | the client's DBA or MSP | none |

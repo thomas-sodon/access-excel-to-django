@@ -1,5 +1,7 @@
 # Health check: Northwind
 
+> **Note (added 2026-12-23).** This health check was generated for the public Northwind demo engagement: nothing is sold or invoiced. The rate (130 USD per hour), the price bands and the assessment price below are example defaults of the modernization pipeline (repository `thomas-sodon/modernization-pipeline`), which the operator sets in its `pipeline.json` (`pricing` and `pricing_tiers`) or per engagement (`commercial.rate_usd_per_hour`). The prices in the table are the hours at that rate, rounded up to 100 USD, and the hours come from the starting coefficients in the pipeline's `toolkit/estimate.toml`.
+
 An automated scan of the accdt source (12.3 MB). It counts the design (object names and counts only); it reads no data values.
 
 ## Size
