@@ -5,7 +5,7 @@ Demo engagements of [modernization-pipeline](https://github.com/thomas-sodon/mod
 <!-- engagement:northwind-demo -->
 ## Northwind: an Access database rebuilt in Django
 
-The original is Microsoft's Northwind 2.0 Developer Edition, an Access database template (.accdt) for a small trading company. Its design holds 28 tables, 65 saved queries, 40 forms, 15 reports, 18 VBA modules (6,886 non-blank lines of VBA), 1 macro and 20 data macros. The Django app in [northwind/](northwind/) keeps its four core areas (orders, inventory, purchasing and reports) and the four workflows the client had to keep: order entry to a printable PDF invoice to shipping, inventory levels and restocking, purchase order to receiving to stock update, and the invoice plus four sales and catalog reports. It runs on PostgreSQL and SQL Server.
+The original is Microsoft's Northwind 2.0 Developer Edition, an Access database template (.accdt) for a small trading company. Its design holds 28 tables, 65 saved queries, 40 forms, 15 reports, 18 VBA modules (6,886 non-blank lines of VBA), 1 macro and 20 data macros. The Django app in [northwind/](northwind/) keeps its four core areas (orders, inventory, purchasing and reports) and the four workflows it keeps: order entry to a printable PDF invoice to shipping, inventory levels and restocking, purchase order to receiving to stock update, and the invoice plus four sales and catalog reports. It runs on PostgreSQL and SQL Server.
 
 ### Before and after
 
