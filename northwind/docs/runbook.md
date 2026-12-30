@@ -141,11 +141,11 @@ The original is an Access application, so go-live moves its data once, from a fr
 1. **Freeze.** In the agreed freeze window (`database.stage1.freeze_window`, not set (demo)) users stop changing data in Access, and the client saves a fresh copy of the database at the agreed place (`database.stage1.fresh_copy`, not set (demo)).
 2. **Load** the fresh copy into the production database named by `secrets.production_db_url_ref`:
    ```sh
-   mp-data stage1 /home/cloudcli/sourcecode/modernization-pipeline/engagements/northwind-demo/engagement.json --target-db secret:production_db_url_ref --dataset fresh-copy
+   mp-data stage1 $HOME/sourcecode/modernization-pipeline/engagements/northwind-demo/engagement.json --target-db secret:production_db_url_ref --dataset fresh-copy
    ```
 3. **Verify** the load (counts only, every table must have rows) and keep the report:
    ```sh
-   mp-data stage1 /home/cloudcli/sourcecode/modernization-pipeline/engagements/northwind-demo/engagement.json --target-db secret:production_db_url_ref --dataset fresh-copy --verify --require-rows --report /home/cloudcli/sourcecode/modernization-pipeline/engagements/northwind-demo/golive-report.md
+   mp-data stage1 $HOME/sourcecode/modernization-pipeline/engagements/northwind-demo/engagement.json --target-db secret:production_db_url_ref --dataset fresh-copy --verify --require-rows --report $HOME/sourcecode/modernization-pipeline/engagements/northwind-demo/golive-report.md
    ```
 4. **Migrate** the app onto the loaded tables, with `DATABASE_URL` set from `secrets.production_db_url_ref` in the service's environment, from `northwind/app/`:
    ```sh

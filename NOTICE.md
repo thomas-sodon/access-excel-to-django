@@ -6,7 +6,7 @@ Third-party material and credits, one section per engagement, written at its S6 
 ## Northwind ([northwind/](northwind/))
 
 - **Our code.** The code and documents written for this demo in `northwind/` are under the MIT licence in [LICENSE](LICENSE). That licence covers our own work only; the third-party material below keeps its own licence.
-- **Source credit.** The names and structure of Microsoft's Northwind 2.0 Developer Edition, an Access database template that Microsoft publishes without a licence, are Microsoft's. The app uses them as names and structure only (table, column, form, report and query names, and the business behaviour paraphrased in `northwind/analysis/rules.md`); it contains none of the template's data, VBA, query or macro text, and this repository does not contain the template.
+- **Source credit.** The names and structure of Microsoft's Northwind 2.0 Developer Edition are Microsoft's: the Access database template is Microsoft's copyright and is offered for download under Microsoft's terms, not an open-source licence. The app uses them as names and structure only (table, column, form, report and query names, and the business behaviour paraphrased in `northwind/analysis/rules.md`); it contains none of the template's data, VBA, query or macro text, and this repository does not contain or redistribute the template.
 - **Trademarks.** Microsoft, Access and Northwind are trademarks of the Microsoft group of companies. This demo is not affiliated with or endorsed by Microsoft.
 
 | Component | Licence | How the Northwind app uses it |

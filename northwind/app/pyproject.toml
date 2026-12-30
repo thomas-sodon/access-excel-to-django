@@ -3,7 +3,7 @@ name = "northwind"
 version = "0.1.0"
 description = "Django app for Northwind"
 readme = "README.md"
-license = { text = "Not open source" }
+license = "MIT"
 authors = [
   { name = "Thomas Sodon", email = "thomas-sodon@example.com" },
 ]

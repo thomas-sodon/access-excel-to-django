@@ -23,10 +23,10 @@ On 2026-10-17 a purge dry run listed 13 top-level entries of the private directo
 
 ## Where it is
 
-- The private directory `/home/cloudcli/engagements/northwind-demo/private` on the operator's host: the data zone (`sources/`, `datasets/`, `workbook/`, `reference/`, `goldens/`, `corpus/`, `results/`, `logs/`, `assets/`, `scrub-map.json`) and the design zone (`out/`, `review/`, `synthetic/`).
+- The private directory `$HOME/engagements/northwind-demo/private` on the operator's host: the data zone (`sources/`, `datasets/`, `workbook/`, `reference/`, `goldens/`, `corpus/`, `results/`, `logs/`, `assets/`, `scrub-map.json`) and the design zone (`out/`, `review/`, `synthetic/`).
 - The local Docker database servers on the same host: `mp-pg16` (PostgreSQL 16) and `mp-mssql22` (SQL Server 2022).
 - Windows + Access machine copies (`environment.windows_box.copies`): none.
-- Nowhere else: no cloud storage, no repository, no ticket or chat holds the data. The engagement records live in the pipeline repository at `/home/cloudcli/sourcecode/modernization-pipeline/engagements/northwind-demo` and hold no data values.
+- Nowhere else: no cloud storage, no repository, no ticket or chat holds the data. The engagement records live in the pipeline repository at `$HOME/sourcecode/modernization-pipeline/engagements/northwind-demo` and hold no data values.
 
 ## When it is deleted
 
@@ -36,10 +36,10 @@ For a client, the end date is the acceptance date plus `data_policy.retention_da
 
 1. **Dry run.** In a plain terminal on the operator's host (mp-data reads the database superuser URLs from the operator's private settings):
    ```sh
-   mp-data purge /home/cloudcli/sourcecode/modernization-pipeline/engagements/northwind-demo/engagement.json --dry-run
+   mp-data purge $HOME/sourcecode/modernization-pipeline/engagements/northwind-demo/engagement.json --dry-run
    ```
    It lists what would be deleted: each top-level entry of the private directory with its file count and size, the engagement's databases on every running local server (`mpdata_northwind_demo_*`, `mpdata_test_northwind_demo_*`, `northwind_demo_dev`, `northwind_demo` and `test_northwind_demo_*`), the servers it could not check, and the Windows-box copies. It deletes nothing. Check the list against "What we hold" above.
-2. **Purge.** On the end date, the same command without `--dry-run` deletes the private directory's contents and drops those databases. It writes the destruction record `/home/cloudcli/sourcecode/modernization-pipeline/engagements/northwind-demo/destruction-record-<YYYY-MM-DD>.md` (a second purge on the same day writes `destruction-record-<YYYY-MM-DD>-<n>.md`, so no record is overwritten). If a database cannot be dropped, purge exits 1 and lists it under "Not dropped".
+2. **Purge.** On the end date, the same command without `--dry-run` deletes the private directory's contents and drops those databases. It writes the destruction record `$HOME/sourcecode/modernization-pipeline/engagements/northwind-demo/destruction-record-<YYYY-MM-DD>.md` (a second purge on the same day writes `destruction-record-<YYYY-MM-DD>-<n>.md`, so no record is overwritten). If a database cannot be dropped, purge exits 1 and lists it under "Not dropped".
 3. **The record** holds names, counts and hashes only, in the sections Deleted (path, files, bytes), Databases dropped (server, name), Servers not checked (server, reason), Sources (path and sha256 of the source file) and Copies to delete by hand (none for the demo).
 4. **By hand.** We delete any Windows-box copies the record lists and note the date beside the record.
 5. **Kept.** We commit the destruction record to the engagement records and send the client a copy.
